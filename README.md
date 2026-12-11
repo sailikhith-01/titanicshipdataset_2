@@ -1,11 +1,12 @@
-# Titanic Survival Prediction
+# Titanic Dataset Exploratory Data Analysis
 
-This project explores the Titanic passenger dataset and trains a logistic regression model to predict whether a passenger survived. The analysis and model are implemented in a Jupyter notebook.
+This project explores the Kaggle Titanic passenger dataset using a Jupyter notebook. It summarizes the data and visualizes distributions, relationships, patterns, trends, and anomalies. The notebook currently performs exploratory data analysis only; it does not train or evaluate a prediction model.
 
 ## Project files
 
-- `main.ipynb` — data exploration, preprocessing, model training, and evaluation.
-- `Titanic-Dataset.csv` — passenger data used by the notebook.
+- `main.ipynb` - loads the dataset and performs the exploratory analysis.
+- `Titanic-Dataset.csv` - Titanic passenger data used by the notebook.
+- `README.md` - setup and usage information.
 
 ## Requirements
 
@@ -15,25 +16,26 @@ This project explores the Titanic passenger dataset and trains a logistic regres
 - NumPy
 - Matplotlib
 - Seaborn
-- scikit-learn 1.4 or later
+- scikit-learn
 
-Install the packages with:
+Install the dependencies with:
 
 ```bash
-python -m pip install pandas numpy matplotlib seaborn "scikit-learn>=1.4" jupyter
+python -m pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 ```
 
-## Run the notebook
+## Setup and run
 
-1. Place `main.ipynb` and `Titanic-Dataset.csv` in the same directory.
-2. In the notebook's data-loading cell, use a relative path:
+1. Keep `main.ipynb` and `Titanic-Dataset.csv` in the same directory.
+2. Before running the notebook, update the data-loading cell to use the local dataset path:
 
    ```python
    df = pd.read_csv("Titanic-Dataset.csv")
    ```
 
-   The notebook currently contains a machine-specific absolute path, which will need to be updated on other computers.
-3. Start Jupyter and open the notebook:
+   The current notebook contains a machine-specific absolute path for a copy of the dataset in another task directory.
+
+3. Start Jupyter from the project directory:
 
    ```bash
    jupyter notebook main.ipynb
@@ -41,19 +43,14 @@ python -m pip install pandas numpy matplotlib seaborn "scikit-learn>=1.4" jupyte
 
 4. Run the cells from top to bottom.
 
-## Workflow
+## Exploratory analysis
 
-The notebook:
+The notebook includes:
 
-1. Separates `Survived` as the target from the passenger features.
-2. Splits the data into training and test sets.
-3. Handles missing values and derives a `Deck` feature from `Cabin`.
-4. One-hot encodes `Sex`, `Embarked`, and `Deck`, and scales selected numeric features.
-5. Removes selected training-set outliers.
-6. Fits a logistic regression model and evaluates its predictions using root mean squared error (RMSE).
-
-The notebook's recorded RMSE is approximately `0.4727`. RMSE is an error measure, not an accuracy percentage.
-
-
-
-Use the same pattern for the other columns being imputed.
+- Dataset shape and column information
+- Summary statistics for passenger attributes
+- Median, mode, and standard-deviation calculations
+- Histograms and boxplots for numerical variables
+- A pairplot and correlation matrix for `Survived`, `Pclass`, `Age`, `SibSp`, `Parch`, and `Fare`
+- Distribution plots for survival status, passenger class, age, siblings/spouses, parents/children, and fare
+- Observations about skew, common passenger characteristics, and likely data biases
